@@ -1,0 +1,11 @@
+{
+  "name": "SinyalAtlas",
+  "short_name": "SinyalAtlas",
+  "description": "Pemetaan dan audit Wi-Fi pasif",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "id",
+  "icons": []
+}

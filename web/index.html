@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="SinyalAtlas - pemetaan, analisis, dan audit Wi-Fi" />
+  <title>SinyalAtlas</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body class="dark">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📡</span>
+      <h1>SinyalAtlas</h1>
+    </div>
+    <nav>
+      <button id="btn-import" class="btn">Impor CSV / JSON</button>
+      <button id="btn-demo" class="btn primary">Muat Demo</button>
+      <button id="btn-theme" class="btn ghost" title="Mode gelap/terang">🌓</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section>
+        <h2>Ringkasan</h2>
+        <div id="stats" class="stats">
+          <p>Belum ada data. Muat demo atau impor file survei.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Filter</h2>
+        <label>Band
+          <select id="filter-band">
+            <option value="all">Semua</option>
+            <option value="2.4">2.4 GHz</option>
+            <option value="5">5 GHz</option>
+            <option value="6">6 GHz</option>
+          </select>
+        </label>
+        <label>Keamanan
+          <select id="filter-sec">
+            <option value="all">Semua</option>
+            <option value="Open">Open</option>
+            <option value="WEP">WEP</option>
+            <option value="WPA">WPA</option>
+            <option value="WPA2">WPA2</option>
+            <option value="WPA3">WPA3</option>
+          </select>
+        </label>
+      </section>
+      <section>
+        <h2>Mode</h2>
+        <label class="toggle">
+          <input type="checkbox" id="mode-floorplan" />
+          Mode denah (klik posisi)
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="mode-heatmap" checked />
+          Heatmap RSSI
+        </label>
+      </section>
+      <section id="network-list-section" hidden>
+        <h2>Jaringan</h2>
+        <ul id="network-list"></ul>
+      </section>
+    </aside>
+    <div id="map" class="map"></div>
+  </main>
+
+  <input type="file" id="file-input" accept=".json,.csv" hidden />
+
+  <footer class="footer">
+    <span>SinyalAtlas v0.1 - hanya pemindaian pasif · data diproses di browser</span>
+    <a href="https://github.com/abrahamdaud/sinyal-atlas" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
